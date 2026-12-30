@@ -1,0 +1,299 @@
+/* The film's own world: night, paper, sand, copper and the red of the water. Every picture here is drawn by the film's own programs. */
+@font-face{font-family:"LM Roman 12";src:url(fonts/lmroman12-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"TeX Gyre Heros";src:url(fonts/texgyreheros-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"TeX Gyre Heros";src:url(fonts/texgyreheros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --night:#0d1b2a;--paper:#eae2d5;--sand:#c9a779;--copper:#d9a25a;--oxblood:#7e1418;--umber:#5a4833;
+  --gutter:clamp(20px,4vw,48px);
+  /* the film is as large as the window allows while the rock below it stays in view; once it plays, it fills the window */
+  --stage:max(min(640px,100% - 2*var(--gutter)),min(1180px,100% - 2*var(--gutter),(100svh - 292px)*16/9));
+  --theater:max(min(640px,100% - 2*var(--gutter)),min(100% - 2*var(--gutter),(100svh - 84px)*16/9));
+  --title:"LM Roman 12","Latin Modern Roman",Georgia,serif;
+  --text:"TeX Gyre Heros","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--night) url(pictures/night.webp) 0 0/512px;color:var(--paper);font:400 1.0625rem/1.55 var(--text);overflow-x:hidden}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+h1,h2,h3,h4,p,ol,dl,dd{margin:0;padding:0}
+p{text-wrap:pretty}
+h1,h2,h3,h4,.name,.lead,dt{font-family:var(--title);font-weight:700;text-wrap:balance}
+ol{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--copper);outline-offset:4px;border-radius:2px}
+.sheet :focus-visible{outline-color:var(--oxblood)}
+section:focus{outline:none}
+.t{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";white-space:nowrap}
+.stage{width:var(--stage);margin-inline:auto}
+.watching .stage{width:var(--theater)}
+.wide{width:min(1180px,100% - 2*var(--gutter));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;background:var(--paper);color:var(--night);padding:8px 14px}
+.skip:focus{left:16px}
+
+/* top */
+.top{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 24px;padding:18px 0 16px}
+.top .who{grid-row:2;grid-column:1/-1;color:var(--sand);line-height:1.4;text-wrap:balance}
+.name{font-size:1.375rem;line-height:1.2}
+.top nav{display:flex;gap:clamp(16px,2.4vw,32px)}
+.top a,footer a{text-decoration-color:transparent}
+.top a:hover,footer a:hover{text-decoration-color:currentColor}
+
+/* a film and its cover */
+.film{position:relative;aspect-ratio:16/9;container-type:inline-size}
+.film video{display:block;width:100%;height:100%}
+[hidden]{display:none!important}
+.film .cover{position:absolute;inset:0;overflow:hidden}
+.film .cover[hidden]{display:none}
+.film .cover img{display:block;width:100%;height:100%;object-fit:cover;
+  /* the picture melts into the page: there is no frame until the film plays */
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 12%,#000 62%,rgba(0,0,0,.12) 94%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 12%,#000 62%,rgba(0,0,0,.12) 94%,transparent);mask-composite:intersect}
+.film.moment .cover img{-webkit-mask:linear-gradient(#000 85%,rgba(0,0,0,.1) 91%,transparent);mask:linear-gradient(#000 85%,rgba(0,0,0,.1) 91%,transparent)}
+.film.moment .go{bottom:1%}
+.film h1{position:absolute;inset:4.2% 0 auto;text-align:center;font-size:clamp(2rem,9.4cqw,6.8rem);line-height:1.1;letter-spacing:-.01em;pointer-events:none}
+.term{position:absolute;inset:24.4% 0 auto;text-align:center;font-size:clamp(1rem,2.22cqw,1.37rem);line-height:1.4;color:var(--sand);pointer-events:none}
+.film.on .term,.film.moment .term{display:none}
+.film.on h1,.film.moment h1{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;inset:0 auto auto 0}
+.go{position:absolute;z-index:1;inset:auto 0 7.5%;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2vw,26px)}
+.play{display:inline-flex;align-items:center;gap:.62em;background:var(--paper);color:var(--night);padding:.72em 1.25em .72em 1.1em;border-radius:3px;font-size:clamp(1rem,1.5vw,1.1875rem);line-height:1.2;box-shadow:0 2px 0 rgba(0,0,0,.35),0 10px 30px rgba(3,9,16,.45);transition:background-color .15s}
+.play svg{color:#a51f25;flex:none}
+.play .t{color:var(--umber)}
+.play:hover{background:#fff}
+.again{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.again:hover{text-decoration-thickness:2px}
+.trouble{position:absolute;z-index:2;inset:auto 0 0;padding:14px 18px;background:var(--paper);color:var(--night);font-size:1rem}
+.trouble[hidden]{display:none}
+
+/* the rock: the parts of the film stand along it like wells, and the front follows the film */
+.view{margin-top:22px}
+.marks{position:relative;height:74px}
+.marks li{position:absolute;left:var(--at);width:var(--room);top:0;bottom:-7px;border-left:1px solid var(--copper);pointer-events:none}
+.marks a{pointer-events:auto;display:inline-block;padding:0 10px 4px 9px;margin-top:-3px;font-size:.90625rem;line-height:1.3;text-decoration-color:transparent;color:var(--sand)}
+.marks a>span:first-child{display:block;text-wrap:balance}
+.marks a:hover,.marks a[aria-current]{color:var(--paper)}
+.marks a:hover>span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.rock{position:relative;overflow-x:clip;height:max(137px,9.1667vw);background:url(pictures/rock.webp) 50% 0/max(100%,1500px) auto no-repeat;cursor:pointer}
+.rock canvas{position:absolute;inset:0;width:100%;height:100%}
+.well{position:absolute;top:-12px;bottom:0;width:7px;margin-left:-3px;background:linear-gradient(90deg,#8d5a2a,#e0b480 26%,#0d1b2a 32% 68%,#c98f4e 74%,#7b4c22)}
+.well::before{content:"";position:absolute;left:-4px;right:-4px;top:-5px;height:6px;border-radius:1px;background:linear-gradient(#e0b480,#96622f)}
+
+/* paper */
+.sheet{position:relative;color:var(--night);background:var(--paper) url(pictures/paper.webp) 0 0/512px;padding:clamp(44px,6vw,84px) 0 clamp(56px,7vw,96px)}
+.sheet::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:40px;background:url(pictures/edge-top.webp) 50% 0/1600px 40px repeat-x;pointer-events:none}
+.sheet::after{content:"";position:absolute;z-index:1;left:0;right:0;top:calc(100% - 1px);height:65px;background:url(pictures/edge-bottom.webp) 50% 0/1600px 65px repeat-x;pointer-events:none}
+.lead{font-size:clamp(1.5rem,3vw,2.375rem);line-height:1.2;letter-spacing:-.006em;max-width:25em}
+.under{margin-top:.95em;max-width:41em;font-size:clamp(1.0625rem,1.5vw,1.1875rem)}
+h2{font-size:clamp(1.4rem,2.5vw,1.95rem);line-height:1.2}
+/* Choose the edition before playback. On the résumé link the five-minute cut comes first. */
+:root{--theater:max(min(590px,100% - 2*var(--gutter)),min(100% - 2*var(--gutter),(100svh - 100px)*16/9))}
+.cover{cursor:pointer}
+.film .cover img{user-select:none}
+.go,.direct{display:flex;justify-content:center;align-items:center;gap:14px}
+.go{bottom:6.5%}
+.go .play,.direct .play{text-decoration:none;border:1px solid transparent;min-height:50px}
+.go .play:nth-child(2){background:rgba(11,25,40,.9);color:var(--paper);border-color:#dbccad;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.go .play:nth-child(2) .t,.go .play:nth-child(2) svg{color:#edc692}
+.go .play:nth-child(2):hover{background:#24374b;border-color:var(--paper)}
+.direct{position:absolute;bottom:5%;left:0;right:0;padding:6px 12px;background:linear-gradient(transparent,rgba(8,19,31,.94) 30%);padding-top:34px}
+.direct .again{background:#102030;padding:10px 18px;border-radius:3px}
+.trouble{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px}
+.trouble button{text-decoration:underline}
+.transport{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:15px;font-size:1rem;color:var(--sand)}
+.transport a{color:var(--paper)}
+.transport p{font-variant-numeric:tabular-nums}
+#opening.watching .view{margin-top:30px}
+.marks li{width:var(--room)}
+.marks a{font-size:clamp(.82rem,1.08vw,.97rem);min-height:50px}
+@media(min-width:951px) and (min-height:687px){
+  .marks li:last-child{width:0}
+  .marks li:last-child a{width:max-content;transform:translateX(-100%);text-align:right}
+  .marks a{padding-inline:5px;font-size:clamp(.82rem,min(1.08vw,1.8svh),.97rem)}
+  .marks li:nth-last-child(2) a{max-width:calc(100% - 4.2em)}
+}
+.marks a[aria-current] span:first-child{text-decoration:underline;text-decoration-color:var(--copper)}
+#products{max-width:none}
+/* The four products, side by side. The pictures bring their own torn edges and shadows. */
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(22px,2.4vw,32px);margin:clamp(24px,2.8vw,36px) 0 clamp(44px,5vw,68px)}
+.products article{display:flex;flex-direction:column}
+.window{display:block;margin:0 -2.7% -1% -.6%}
+.window img{display:block;width:100%;height:auto}
+.window:hover img{filter:brightness(1.08)}
+.title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;margin-top:8px}
+.title h3{font-size:1.4rem;line-height:1.3}
+.title a{font-size:.97rem}
+.products p{margin:6px 0 14px;font-size:1rem;line-height:1.5}
+.products .watch{display:inline-flex;align-items:center;gap:8px;align-self:start;margin-top:auto}
+.products .watch svg{width:10px}
+.title a,.products .watch{color:var(--oxblood)}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin-top:20px}
+.moments a{color:var(--oxblood)}
+details{border-top:1px solid #a4957c;padding-block:18px}
+details.words:last-of-type{border-bottom:1px solid #a4957c}
+summary{cursor:pointer;position:relative;list-style:none;display:flex;gap:16px;align-items:baseline;justify-content:space-between;font-family:var(--title);font-weight:700;font-size:clamp(1.18rem,1.85vw,1.48rem);padding-right:40px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--oxblood);font:400 1.7rem/1 var(--text);position:absolute;right:3px;top:0}
+details[open] summary::after{content:"−"}
+summary span{font:400 .96rem/1.3 var(--text);color:var(--umber);white-space:nowrap}
+summary:hover{color:var(--oxblood)}
+.moments{margin:32px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,3vw,44px)}
+.moments article{position:relative;display:flex;flex-direction:column;align-items:start}
+.moments img{display:block;width:100%;height:auto;background:#112131;box-shadow:0 3px 5px #25190529}
+.moments h3{font-size:1.32rem;line-height:1.27;margin-top:17px}
+.moments p{margin:8px 0 14px;font-size:1.022rem;max-width:35em}
+.moments a{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-size:1rem}
+.moments a::after{content:"";position:absolute;inset:0}
+.moments a svg{width:10px}
+.moments article:hover a{text-decoration-thickness:2px}
+.words .columns{columns:2;column-gap:clamp(30px,5vw,72px);padding:26px 0 12px}
+.words h3{font-size:1.18rem;break-after:avoid;margin-top:26px}
+.words h3:first-child{margin-top:0}
+.words h3 a{text-decoration-color:transparent}
+.words h3 a:hover{text-decoration-color:currentColor}
+.words .t{font:400 .9375rem var(--text);font-variant-numeric:tabular-nums;margin-left:.35em;color:var(--oxblood)}
+.words p{margin:5px 0 9px;break-inside:avoid}
+.listening{font-size:1rem;margin-top:24px;color:var(--umber)}
+/* The whole river. The names on the map are links, and they keep their size while the map scales. */
+.river{padding-top:clamp(84px,8.2vw,118px)}
+.river h2{position:relative;z-index:1;max-width:12.6em;margin-left:max(var(--gutter),(100% - 1180px)/2)}
+.map{position:relative;width:min(1500px,100%);aspect-ratio:1920/1000;margin:max(-7.4vw,-110px) auto 0}
+.map img{position:absolute;inset:0;width:100%;height:100%;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 80%,transparent 99%);-webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,transparent,#000 5%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 80%,transparent 99%);mask-composite:intersect}
+.map svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(1px 3px 2px rgba(3,9,16,.45))}
+.map path{fill:none;stroke:#b4262b;stroke-width:3.6}
+.map circle{fill:#efe7d8}
+.map .red{fill:#b4262b}
+.hint{position:absolute;right:max(var(--gutter),(100% - 1180px)/2);bottom:11%;max-width:14em;color:var(--sand);text-align:right;text-wrap:balance}
+.places li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%)}
+.places .end{transform:translate(-100%,-50%)}
+.places a{display:block;padding:7px 13px 7px 11px;background:#14212f;border-left:4px solid #b4262b;box-shadow:0 0 0 1px #3a4c60,0 4px 12px rgba(3,9,16,.5);line-height:1.3;white-space:nowrap;text-decoration:none}
+.places b{display:block;font-size:1.0625rem}
+.places span{display:block;font-size:.9rem;color:var(--sand);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.places a:hover{background:#24374b}
+.behind{margin-top:clamp(8px,2vw,28px)}
+.behind>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px clamp(24px,3.4vw,48px);padding:22px 0;border-top:1px solid #eae2d532}
+.behind dt{font-size:1.3rem;line-height:1.3}
+.behind dd{max-width:38em}
+.behind .links{margin-top:5px;color:#e6bc87;gap:8px 22px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:38px;padding:30px 0 52px;border-top:1px solid #eae2d532}
+footer .play{text-decoration:none}
+@media (max-width:1080px),(max-height:750px){
+  .marks a{padding-inline:6px;font-size:.84rem}
+}
+@media (max-width:1100px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* No room for names on the map: they stand below it, in the order of the river, and the map keeps its pins. */
+@media (max-width:950px){
+  .river h2{max-width:none;margin-inline:var(--gutter)}
+  .map{aspect-ratio:auto;margin-top:0}
+  .map picture{display:block;position:relative;aspect-ratio:1920/1000}
+  .map svg{height:auto;aspect-ratio:1920/1000}
+  .map path{display:none}
+  .map circle{r:20px}
+  .map .red{r:13px}
+  .hint{position:static;max-width:none;margin:6px var(--gutter) 12px;text-align:left}
+  .places{display:grid;grid-template-columns:1fr 1fr;margin:0 var(--gutter)}
+  .places li,.places .end{position:static;transform:none}
+  .places li:nth-child(-n+5){grid-column:1/-1}
+  .places a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;background:none;border:0;border-top:1px solid #eae2d532;box-shadow:none}
+  .places a:hover{background:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+  .behind{margin-top:34px}
+}
+@media (max-width:950px),(max-height:686px){
+  .marks{height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px}
+  .marks li{position:relative;left:auto;width:auto;bottom:0;border-left:1px solid #be935c}
+  .marks li a{display:flex;flex-direction:column;justify-content:space-between;padding:0 8px;min-height:42px;font-size:.93rem}
+  .rock{margin-top:18px}
+  .view{margin-top:30px}
+  .moments{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:830px){
+  :root{--stage:calc(100% - 2*var(--gutter));--theater:min(calc(100% - 2*var(--gutter)),max(460px,(100svh - 72px)*16/9))}
+  .behind>div{grid-template-columns:minmax(0,1fr)}
+  .words .columns{columns:1}
+}
+@media (max-width:682px){
+  .top{gap:10px 14px;align-items:center;padding-top:18px}
+  .top .who{font-size:1rem;max-width:35em}
+  .top nav{font-size:.94rem;gap:14px}
+  .top .name{font-size:1.25rem}
+  .film:not(.on){margin-bottom:86px}
+  .film:not(.on) .cover{overflow:visible}
+  .film h1{font-size:10.4cqw;inset:2% 0 auto}
+  .term{font-size:clamp(.96rem,3.2vw,1.16rem);line-height:1.23;inset:24% 4% auto;text-wrap:balance}
+  .go{align-items:stretch}
+  .go,.direct{inset:calc(100% + 8px) 0 auto;gap:10px;padding:0;background:none}
+  .go .play{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;column-gap:7px;row-gap:4px;flex:1 1 0;font-size:clamp(.925rem,3.3vw,1.05rem);padding:12px 6px;min-height:68px}
+  .go svg{width:10px}
+  .go .play .t{grid-column:1/-1;text-align:center;font-size:.94rem}
+  .direct{flex-wrap:wrap;gap:6px 12px}
+  .direct .play,.direct .again{min-height:38px;padding:.5em .65em;font-size:1rem}
+  .film.moment{margin-bottom:92px}
+  .transport{font-size:.95rem;margin-top:12px}
+  .view{margin-top:30px}
+  .marks{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
+  .marks li a{flex-direction:row;justify-content:space-between;align-items:center;gap:4px;padding:3px 3px 3px 9px;min-height:44px;margin:0;font-size:.92rem}
+  .rock{margin-top:26px}
+  .products{grid-template-columns:1fr}
+  .products article{max-width:520px}
+  .moments{grid-template-columns:1fr}
+  .moments article{max-width:520px}
+  .moments p{margin-bottom:8px}
+  summary{padding-right:32px;gap:8px}
+  summary span{display:none}
+}
+@media (max-width:490px){
+  .top nav{font-size:.875rem;gap:11px}
+  .name,.top .name{font-size:1.125rem}
+  .film:not(.on,.moment){margin-bottom:154px}
+  .film:not(.on,.moment) .go{inset:calc(100% + 60px) 0 auto}
+  .term{inset:calc(100% + 4px) 0 auto;font-size:1.012rem}
+  .transport{flex-wrap:wrap;gap:6px 12px;justify-content:center}
+  .transport p{font-size:.87rem}
+  .play{white-space:normal}
+}
+@media (max-width:385px){
+  .top{display:flex;flex-wrap:wrap;gap:9px}
+  .top .who{order:2}
+  .top nav{width:100%;justify-content:space-between;order:3;font-size:.93rem}
+  .go .play{font-size:.86rem;min-height:70px}
+  .go .play svg{display:none}
+  .go .play>span:first-of-type{grid-column:1/-1;text-align:center}
+  .marks li a{font-size:.86rem}
+}
+@media (forced-colors:active){.play{border:1px solid}}
+@media print{.view,.film,.transport,.top nav{display:none}}
+
+@media(max-height:540px) and (min-width:683px) and (orientation:landscape){
+  :root{--stage:min(calc(100% - 2*var(--gutter)),max(480px,(100svh - 70px)*16/9));--theater:min(calc(100% - 2*var(--gutter)),(100svh - 12px)*16/9)}
+  .top{padding:9px 0;gap:3px 18px}
+  .top .name{font-size:1.15rem}
+  .top nav,.top .who{font-size:.92rem}
+  .go{bottom:5%}
+  .go .play{padding:10px 12px;min-height:44px}
+}
+/* The cover with its password. The first screen has the same measures as the page behind it, so nothing moves when it opens. */
+.go.wall{align-items:stretch}                 /* the field and the button are always the same height */
+.wall input{font:inherit;font-size:clamp(1rem,1.5vw,1.1875rem);line-height:1.2;width:min(17em,46%);min-height:50px;padding:.72em 1em;color:var(--paper);background:rgba(11,25,40,.92);border:1px solid #dbccad;border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.35),0 10px 30px rgba(3,9,16,.45)}
+.wall input::placeholder{color:#c9b99a;opacity:1}
+.go.wall .play:nth-child(2){white-space:nowrap;background:var(--paper);color:var(--night);border-color:transparent}
+.go.wall .play:nth-child(2) svg{color:#a51f25}
+.go.wall .play:nth-child(2):hover{background:#fff}
+.wall[aria-busy=true] .play{opacity:.72;cursor:progress}
+.closed .cover{cursor:auto}
+.wait{color:var(--paper);min-height:50px;font-size:1.0625rem;text-shadow:0 1px 6px #0d1b2a,0 0 18px #0d1b2a}
+.where{min-height:74px;color:var(--sand)}
+.where p{max-width:41em;margin-inline:auto;text-align:center;text-wrap:balance}
+.where .no{color:var(--paper)}
+.closed .rock{cursor:auto}
+@media (max-width:950px),(max-height:686px){.where{min-height:0}}
+@media (max-width:682px){
+  .wall input{flex:1 1 0;min-width:0;width:auto;min-height:56px}
+  .wall .play{flex:none;display:inline-flex;min-height:56px;padding:12px 14px}
+  .wait{inset:calc(100% + 8px) 0 auto}
+  .where p{text-align:left;margin-inline:0;text-wrap:pretty}
+}
+@media (max-width:385px){.wall .play>span:first-of-type{grid-column:auto}}
